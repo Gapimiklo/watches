@@ -25,8 +25,8 @@ void main(){ float d0=texture2D(tD,u).x; if(d0>=1.){gl_FragColor=vec4(1.);return
  gl_FragColor=vec4(vec3(clamp(vis/3.,0.,1.)),1.); }`, { ...D, Rm: U(2), K: U(1) });
     this.mB = mk(POS + `uniform sampler2D tO;uniform vec2 dr; void main(){ float z=P(u).z,s=0.,w=0.; for(int i=-3;i<=3;i++){ vec2 c=u+dr*float(i); float k=exp(-float(i*i)/8.)*exp(-abs(P(c).z-z)*6.); s+=texture2D(tO,c).x*k; w+=k; } gl_FragColor=vec4(vec3(s/w),1.); }`, { ...D, tO: U(null), dr: U(new THREE.Vector2()) });
     const KON = `vec3 enc(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(.41666))-.055,step(.0031308,c));} float gr(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
-uniform sampler2D tM;uniform vec3 ac;uniform float mk; vec2 rob(vec2 c){ vec2 m=vec2(0.),a=vec2(0.); vec2 z=texture2D(tM,c).rg; for(int i=0;i<12;i++){ float t=float(i)*.5236; vec2 q=vec2(cos(t),sin(t)); m=max(m,texture2D(tM,c+q*px*2.2*dp).rg); a+=texture2D(tM,c+q*px*5.*dp).rg/12.; } return vec2(clamp(m.r-z.r,0.,1.)+z.r*.16,clamp(m.g-z.g,0.,1.)*.75+z.g*.08); }
-vec4 obr(vec4 c){ if(mk<.5)return c; vec2 e=rob(u); vec4 A=vec4(ac,1.); c=mix(c,A,clamp(e.g,0.,1.)); return mix(c,A,clamp(e.r,0.,1.)); }\n`, Q = { tM: U(this.M.texture), ac: U(new THREE.Color()), mk: U(0), dp: U(1) };
+uniform sampler2D tM;uniform vec3 ac,ac2;uniform float mk; vec2 rob(vec2 c){ vec2 m=vec2(0.),a=vec2(0.); vec2 z=texture2D(tM,c).rg; for(int i=0;i<12;i++){ float t=float(i)*.5236; vec2 q=vec2(cos(t),sin(t)); m=max(m,texture2D(tM,c+q*px*2.2*dp).rg); a+=texture2D(tM,c+q*px*5.*dp).rg/12.; } return vec2(clamp(m.r-z.r,0.,1.)+z.r*.16,clamp(m.g-z.g,0.,1.)*.75+z.g*.08); }
+vec4 obr(vec4 c){ if(mk<.5)return c; vec2 e=rob(u); vec4 A=vec4(ac,1.); c=mix(c,vec4(ac2,1.),clamp(e.g,0.,1.)); return mix(c,A,clamp(e.r,0.,1.)); }\n`, Q = { tM: U(this.M.texture), ac: U(new THREE.Color()), ac2: U(new THREE.Color()), mk: U(0), dp: U(1) };
     this.mF = mk(POS + 'uniform float dp;' + KON + `uniform sampler2D tA,tO;uniform float sil,foc,dof,K2,film; 
 // stisne le svetle tone, barve pusti
 vec3 ton(vec3 c){ float p=max(c.r,max(c.g,c.b)); if(p<.7)return c; float d=.3,n=1.-d*d/(p+d-.7); c*=n/p; float g=1.-1./(.12*(p-n)+1.); return mix(c,vec3(n),g); }
@@ -58,7 +58,7 @@ void main(){ vec2 h=px*.25; gl_FragColor=obr((rs(u+vec2(h.x,h.y))+rs(u-vec2(h.x,
   pass(m, t) { this.q.material = m; this.rn.setRenderTarget(t); this.rn.render(this.s2, this.c2); }
   // način: resnicno, prosojno, naloge, rentgen, risba
   draw(sc, cam, o) {
-    const r = this.rn, U = m => m.uniforms, n = this.mc[0].length + this.mc[1].length; for (const m of [this.mF, this.mX, this.mL]) { U(m).mk.value = n ? 1 : 0; U(m).ac.value.copy(o.ac); } r.setClearColor(0, 0);
+    const r = this.rn, U = m => m.uniforms, n = this.mc[0].length + this.mc[1].length; for (const m of [this.mF, this.mX, this.mL]) { U(m).mk.value = n ? 1 : 0; U(m).ac.value.copy(o.ac); U(m).ac2.value.copy(o.ac2 || o.ac); } r.setClearColor(0, 0);
     if (n) { for (const l of this.mc) for (const q of l) { let v = true; for (let o = q.src; o; o = o.parent) if (!o.visible) v = false; q.visible = v; q.matrix.copy(q.src.matrixWorld); q.matrixWorldNeedsUpdate = true; } r.setRenderTarget(this.M); r.clear(); r.render(this.sm, cam); }
     if (o.look === 'rentgen') { r.setRenderTarget(this.R); r.clear(); r.render(sc, cam); this.pass(this.mX, null); return; }
     for (const m of [this.mO, this.mB, this.mF, this.mL]) U(m).iP.value.copy(cam.projectionMatrixInverse);
