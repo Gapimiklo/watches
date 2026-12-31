@@ -25,6 +25,16 @@ Zunanje mere, število rubinov in frekvence so iz objavljenih podatkov (povezave
 
 Natančnost odčitka je približno 0,05 mm. Kjer se risba in objavljena frekvenca ne ujemata, velja frekvenca: 6497-1 ima 15 zob sidrnega kolesa (na risbi 18), 2824-2 ima 108 zob sekundnega kolesa (na risbi 90). Ročice nastavitve pod številčnico so pri 2824-2 in 955.112 poenostavljene.
 
+## Plasti, kosi in pogledi
+
+- Uro razstavljaš plast za plastjo z gumbom ali s seznama. Vsak del je v natanko eni plasti, osnovna plošča z rubini ostane zadnja.
+- Klik označi posamezen kos (tudi vsak vijak, rubin, os in pastorek), ga poimenuje in pokaže približno ceno.
+- Pogledi: realistično, prosojno, rentgen, po nalogi, risba. Rentgen za vsak piksel sešteje debelino snovi na poti žarka, pomnoženo z oslabitvijo pri 100 keV.
+
+## Cene
+
+V evrih, brez davka in poštnine, zbrane 31. 12. 2026 iz oglasov in rezultatov iskanja, preračunane po 1 USD = 0,94 €. V `3d/cene.js` ima vsaka cena oznako osnove: `t` trgovina za ta kalibar, `p` podoben del, `k` ocenjeni delež v kompletu, `o` ocena, `n` del posebej ni naprodaj. Za mehanizma 9R65 in 6C12 nisem našel nobenega dela v prosti prodaji, zato so vse cene njunih delov ocena po primerljivih delih; ohišje, številčnica in kazalci imajo enake cene kot pri drugih urah.
+
 ## Zagon
 
 Odpri `index.html` v brskalniku z WebGL. Three.js in Clipper se naložita s cdn.jsdelivr.net, zato je potrebna povezava.
@@ -36,6 +46,9 @@ Odpri `index.html` v brskalniku z WebGL. Three.js in Clipper se naložita s cdn.
 - `3d/mere-eta.js`: obrisi, luknje in lege rubinov, odčitani iz tlorisov ETA
 - `3d/kal-*.js`: sedem kalibrov
 - `3d/opisi.js`: objavljeni podatki, viri, dopolnilni opisi, vrstni red sestavljanja
-- `3d/pogled.js`: kamera, izbira, razstavljanje, prerez, merjenje, sličice
+- `3d/kosi.js`: plasti, imena posameznih kosov, naloge delov
+- `3d/cene.js`: približne cene, osnova in viri
+- `3d/izris.js`: zasenčenje režic, globinska ostrina, rentgen, risba, obris izbranega kosa
+- `3d/pogled.js`: svetloba, kamera, izbira, plasti, prerez, merjenje, sličice
 - `3d/stran.js`: uporabniški vmesnik
 - `shema/shema.js`: 2D animacije načel delovanja in opisi delov
