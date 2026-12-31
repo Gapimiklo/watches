@@ -1,92 +1,67 @@
 <!DOCTYPE html>
 <html lang="sl"><head><meta charset="utf-8"><title>Deli ure v gibanju</title>
-<meta name="claude:search" content="Interaktivna razlaga, kako delujejo ure, z animacijo za vsak posamezen del. Obsega ročno navijanje, avtomatsko, kvarčno, Kinetic, Spring Drive, solarno in termično uro. Obiskovalec izbere mehanizem, klikne del, upočasni ali ustavi gibanje in sestavi mehanizem po korakih. Modro emajlirano ozadje z medeninastimi zobniki; animated watch movement explainer.">
+<meta name="claude:search" content="Realistični 3D modeli sedmih urnih mehanizmov v milimetrih, z animacijo za vsak posamezen del: ročno navijanje ETA 6497-1, avtomatska ETA 2824-2, kvarčna ETA 955.112, Kinetic 5M62, Spring Drive 9R65, solarna V157, termična 6C12. Obiskovalec uro vrti, odpre, razstavi, prereže, izmeri in sestavi po korakih; 3D watch movement explorer with exploded view and part animations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1238);--ink:light-dark(#0f1b52,#eef1ff);--soft:light-dark(#4a5588,#b4bfec);--en:#172c86;--ye:#ffe873;--ln:light-dark(#d5daf0,#2c3d94)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#131417);--pan:light-dark(#fff,#1c1e22);--ink:light-dark(#17181b,#eceae4);--soft:light-dark(#575b63,#a7a9ae);--ln:light-dark(#d6d6d0,#34373d);--en:light-dark(#172c86,#9db1ff);--enb:#172c86;--on:light-dark(#fff,#0e1534);--hov:light-dark(#e9e9e4,#2a2d33);--ru:light-dark(#b00f37,#ff5c82);--s1:light-dark(#f7f7f4,#34373d);--s2:light-dark(#cfd0cc,#0d0e10)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Jost,Futura,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:clamp(26px,3vw,36px)}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
-.top{background:var(--en);color:#fff;padding-block:22px 30px}
-nav{display:flex;gap:6px;overflow-x:auto;margin:16px 0 14px;scrollbar-width:thin;scrollbar-color:#5068c8 transparent}
-button{font:500 16px/1.2 "Source Sans 3",system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
-nav button{flex:none;padding:0 16px;border-radius:22px;color:#dfe5ff}nav button:hover{background:#263e9f}nav [aria-pressed=true]{background:var(--ye);color:#0d1c5c;font-weight:600}
-:focus-visible{outline:3px solid var(--ye);outline-offset:2px}main :focus-visible{outline-color:light-dark(#172c86,#ffe873)}
-.st{display:grid;gap:10px 36px}
-#cv{display:block;width:100%;max-width:calc((100svh - 60px)*1.333);min-width:min(100%,320px);margin:auto;aspect-ratio:4/3;touch-action:manipulation}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.ctl+.ctl{margin-top:10px}.ctl button{border:1.5px solid #8fa2ee;border-radius:22px;padding:0 18px}.ctl button:hover{background:#263e9f}
-label{display:flex;align-items:center;gap:10px;flex:1 1 210px}input[type=range]{flex:1;accent-color:var(--ye);height:44px;margin:0}output{min-width:4.2em;font-variant-numeric:tabular-nums}
-#info p{margin:12px 0 0;max-width:62ch}#info dl{margin:16px 0 0;display:grid;gap:12px}dt{color:var(--ye);font-weight:600}dd{margin:0;max-width:62ch}
-ol.path{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;padding:0;margin:6px 0 0}ol.path li:not(:last-child)::after{content:"→";margin:0 9px;color:var(--ye)}
-.nx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.nx button{border-radius:22px;padding:0 18px;background:#263e9f}.nx button:hover{background:#3551c2}
-main{padding-block:clamp(28px,4vw,56px)}main>p{color:var(--soft);margin:8px 0 22px;max-width:66ch}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:22px 16px;list-style:none;padding:0;margin:0}
-@media(max-width:420px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
-#grid button{width:100%;text-align:left;display:block;padding:0}#grid canvas{display:block;width:100%;aspect-ratio:4/3;background:var(--en);border-radius:6px}
-#grid span{display:flex;gap:7px;padding-top:7px;line-height:1.25}#grid b{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
-#grid button:hover span,#grid [aria-current=true] span{text-decoration:underline;text-underline-offset:3px}#grid [aria-current=true] canvas{box-shadow:0 0 0 3px var(--bg),0 0 0 6px light-dark(#e01e58,#ffe873)}
-footer{color:var(--soft);font-size:15px;padding-block:0 40px}footer p{max-width:80ch;margin:0}
-@media(min-width:900px){.st{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}#info{padding-top:18px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,sans-serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:22px}h2{font-size:28px}h3{font-size:18px}
+button,select{font:500 15px/1.2 "Source Sans 3",system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:40px;padding:0 13px;border-radius:6px;touch-action:manipulation}
+button:hover,select:hover{background:var(--hov)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--en);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:10px max(16px,2vw)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:3px}nav button{flex:none;border-radius:20px;padding:0 15px}
+nav [aria-pressed=true]{background:var(--en);color:var(--on);font-weight:600}
+#app{display:grid;grid-template-columns:minmax(0,1fr)}
+#view{position:relative;height:min(62svh,560px);min-height:340px;background:radial-gradient(120% 90% at 50% 38%,var(--s1),var(--s2));overflow:hidden}
+#cv,#ov{position:absolute;inset:0;width:100%;height:100%;display:block}#ov{pointer-events:none}#cv{cursor:grab}#cv:active{cursor:grabbing}#cv.pick{cursor:pointer}#cv.mer{cursor:crosshair}
+.hud{position:absolute;pointer-events:none;text-shadow:0 0 5px var(--s1),0 0 5px var(--s1),0 0 9px var(--s1)}.tl{left:max(16px,2vw);top:14px}.tl b{font:500 20px/1.15 Jost,Futura,sans-serif;display:block}.tl span{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bl{left:max(16px,2vw);bottom:14px;font-size:14px;font-variant-numeric:tabular-nums}.bl i{display:block;height:7px;border:solid var(--ink);border-width:0 1.5px 1.5px;margin-top:2px}
+#tip,#dist{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:4px 9px;font-size:14px;font-weight:500;white-space:nowrap;transform:translate(-50%,-150%);font-variant-numeric:tabular-nums}#dist{background:#b00f37;color:#fff;font-size:15px}
+#msg{position:absolute;inset:auto 0 46%;text-align:center;font:500 19px Jost,sans-serif;pointer-events:none}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(12px,2vw);border-top:1px solid var(--ln);background:var(--pan)}
+.seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;margin:-3px}.seg button{flex:none}.seg [aria-pressed=true],button.on{background:var(--en);color:var(--on)}
+label{display:flex;align-items:center;gap:9px;font-weight:500;font-size:15px}label.w{flex:1 1 230px}input[type=range]{flex:1;min-width:90px;accent-color:var(--en);height:36px;margin:0}output{font-variant-numeric:tabular-nums;color:var(--soft);min-width:4.2em}
+select{border:1px solid var(--ln);padding:0 8px}select option{background:var(--pan);color:var(--ink)}
+.hold{border:1px solid var(--ln);user-select:none;-webkit-user-select:none}
+#info{background:var(--pan);padding:22px max(16px,2vw) 26px;border-top:1px solid var(--ln)}#info p{margin:10px 0 0;max-width:64ch}
+.k{color:var(--soft);font-size:15px;margin-top:4px!important}
+dl.m{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;font-variant-numeric:tabular-nums}dl.m>*{padding:6px 0;border-top:1px solid var(--ln);margin:0}dl.m dt{color:var(--soft)}dl.m dd{font-weight:500}
+#info h3{margin-top:22px}#info h3+p{margin-top:4px}
+.sch{display:block;width:100%;aspect-ratio:4/3;background:var(--enb);border-radius:8px;margin-top:10px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.act button{border:1px solid var(--ln)}.act button.on{border-color:var(--en)}
+.src{padding:0;margin:8px 0 0;list-style:none;font-size:15px}.src li{padding:3px 0}a{color:var(--en);text-underline-offset:3px}
+main{padding:clamp(28px,4vw,52px) max(16px,2vw) 20px;max-width:1500px;margin:auto}
+.gh{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}.gh p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+#q{font:400 16px "Source Sans 3",sans-serif;color:inherit;background:var(--pan);border:1px solid var(--ln);border-radius:6px;height:42px;padding:0 12px;width:min(100%,260px)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,164px),1fr));gap:12px;list-style:none;padding:0;margin:0}
+#grid button{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;padding:6px 10px 10px;background:var(--pan);border-radius:8px;line-height:1.25}
+#grid button:hover{background:var(--hov)}#grid img,#grid canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}#grid canvas{background:var(--enb);border-radius:5px;margin:3px 0 7px}
+#grid small{color:var(--soft);font-size:14px;font-weight:400}#grid [aria-current=true]{box-shadow:0 0 0 2.5px var(--en)}
+#grid i{display:block;width:100%;aspect-ratio:4/3}
+footer{color:var(--soft);padding:16px max(16px,2vw) 44px;max-width:1500px;margin:auto;font-size:15px}footer p{max-width:84ch;margin:0}
+@media(min-width:1000px){#app{grid-template-columns:minmax(0,1fr) 390px;height:calc(100svh - 62px);min-height:600px;border-block:1px solid var(--ln)}#stage{display:flex;flex-direction:column}#view{flex:1;height:auto}#info{overflow-y:auto;border:0;border-left:1px solid var(--ln);padding:22px 24px 30px;scrollbar-width:thin}}
+@media(max-width:560px){button,select{padding:0 11px}.tl b{font-size:18px}h2{font-size:25px}}
 </style></head><body>
-<header class="top"><div class="in"><h1>Deli ure v gibanju</h1><nav id="tabs" aria-label="Mehanizmi"></nav>
-<div class="st" id="stage"><div><canvas id="cv" role="img" aria-label="Animacija"></canvas>
-<div class="ctl"><button id="play">Ustavi</button><label for="speed">Hitrost <input type="range" id="speed" min="0.1" max="3" step="0.1" value="1"><output id="sv">1,0 ×</output></label></div>
-<div class="ctl" id="build"><button id="asm">Sestavi od začetka</button><label for="step">Korak <input type="range" id="step" min="1" step="1"><output id="kv"></output></label></div></div>
-<div id="info" aria-live="polite"></div></div></div></header>
-<main class="in"><h2 id="gt"></h2><p>Deli so v smiselnem vrstnem redu sestavljanja. Izberi del in si ga oglej v velikem prikazu.</p><ol id="grid"></ol></main>
-<footer class="in"><p>Prikazi so poenostavljeni in upočasnjeni ali pospešeni, da se gibanje vidi. Številke so tipične vrednosti; vrstni red, mere in mazanje se med kalibri razlikujejo, zato pri sestavljanju upoštevaj servisna navodila svojega mehanizma.</p></footer>
-<script src="risanje.js"></script><script src="prizori-mehanski.js"></script><script src="prizori-elektronski.js"></script><script src="deli.js"></script>
-<script>
-{
-const $ = i => document.getElementById(i), cv = $('cv'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let mech = 'rocna', part = '', run = !still, speed = 1, last = 0, tick = 0, seen = new Set(), dirty = true, asm = false;
-T = still ? 1.2 : 0;
-function paint(el, scene, focus, main) {
-  const w = el.clientWidth, d = Math.min(devicePixelRatio || 1, 2); if (!w) return; const W = Math.round(w * d), H = Math.round(W * .75); if (el.width != W || el.height != H) { el.width = W; el.height = H; }
-  c = el.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); const k = W / 400; c.setTransform(k, 0, 0, k, W / 2, H / 2); c.globalAlpha = 1; LB = main; Z = w / 400; FS = Math.min(17, Math.max(13, w * .024)); F = focus; const K = KK; if (!main) KK = 99; S[scene](); KK = K;
-}
-const draw = () => part ? paint(cv, D[part][1], D[part][2], true) : paint(cv, 'celota', mech, true);
-const thumb = e => paint(e, D[e.dataset.p][1], D[e.dataset.p][2], false);
-function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now; tick++;
-  if (run) T += dt * speed; if (asm) { KK += dt * 1.1; if (KK >= +$('step').max) { KK = 99; asm = false; } stepUI(); dirty = true; }
-  if (run || dirty) { const r = cv.getBoundingClientRect(); if (r.bottom > 0) draw(); }
-  if ((run && tick % 2) || dirty) seen.forEach(thumb); dirty = false; requestAnimationFrame(frame);
-}
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); thumb(e.target); } else seen.delete(e.target); }), { rootMargin: '60px' });
-function stepUI() { const n = +$('step').max, v = Math.min(n, Math.max(1, Math.ceil(KK))); $('step').value = v; $('kv').textContent = `${v} od ${n}`; }
-function info() {
-  const m = M[mech]; $('build').hidden = !!part; $('build').style.display = part ? 'none' : '';
-  if (!part) $('info').innerHTML = `<h2>${m[0]}</h2><p>${m[1]}</p><dl><div><dt>Pot energije</dt><dd><ol class="path">${m[2].map(x => `<li>${x}</li>`).join('')}</ol></dd></div></dl><div class="nx"><button data-go="${m[3][0]}">Začni s prvim delom</button></div><p>Klikni del v mehanizmu, da se odpre njegova animacija.</p>`;
-  else { const d = D[part], i = m[3].indexOf(part), a = m[3][i - 1], b = m[3][i + 1]; $('info').innerHTML = `<h2>${d[0]}</h2><p>${d[3]}</p><dl><div><dt>V resnični uri</dt><dd>${d[4]}</dd></div><div><dt>Pri sestavljanju</dt><dd>${d[5]}</dd></div></dl><div class="nx">${a ? `<button data-go="${a}">← ${D[a][0]}</button>` : ''}${b ? `<button data-go="${b}">${D[b][0]} →</button>` : ''}<button data-go="">Cel mehanizem</button></div>`; }
-  cv.setAttribute('aria-label', 'Animacija: ' + (part ? D[part][0] : m[0])); cv.style.cursor = '';
-  document.querySelectorAll('#grid button').forEach(b => b.setAttribute('aria-current', b.dataset.go == part)); document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m == mech)); dirty = true;
-}
-function load(m) {
-  mech = m; KK = 99; asm = false; const L = M[m][3]; $('step').max = parts(m).length; stepUI(); $('gt').textContent = `${M[m][0]}: ${L.length} animacij`;
-  io.disconnect(); seen.clear(); $('grid').innerHTML = L.map((p, i) => `<li><button data-go="${p}"><canvas data-p="${p}" aria-hidden="true"></canvas><span><b>${i + 1}</b>${D[p][0]}</span></button></li>`).join(''); document.querySelectorAll('#grid canvas').forEach(e => io.observe(e));
-  const t = document.querySelector(`#tabs [data-m=${m}]`), n = $('tabs'); n.scrollLeft = t.offsetLeft - n.offsetLeft - 40;
-}
-function route(first) { const [m, p] = location.hash.slice(1).split('-'), mm = M[m] ? m : 'rocna'; if (mm != mech || first) load(mm); part = p && M[mm][3].includes(p) ? p : ''; HOV = ''; info(); }
-const go = (m, p) => { const h = '#' + m + (p ? '-' + p : ''); if (location.hash != h) history.pushState(null, '', h); route(); };
-$('tabs').innerHTML = Object.keys(M).map(k => `<button data-m="${k}">${M[k][0]}</button>`).join('');
-$('tabs').onclick = e => { const b = e.target.closest('[data-m]'); if (b) go(b.dataset.m, ''); };
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; go(mech, b.dataset.go); if (b.closest('#grid')) $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); else if (part) { const h = $('info').getBoundingClientRect(); if (cv.getBoundingClientRect().top < -40) $('stage').scrollIntoView({ block: 'start' }); } });
-const hit = e => { if (part || !HIT) return ''; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 400 - 200, y = (e.clientY - r.top) / r.height * 300 - 150; const q = HIT.filter((p, i) => i < KK && p[3] && Math.hypot(p[1] - x, p[2] - y) < p[3] + 4).sort((a, b) => Math.hypot(a[1] - x, a[2] - y) - Math.hypot(b[1] - x, b[2] - y))[0]; return q && M[mech][3].includes(link(q[0])) ? q[0] : ''; };
-const link = id => id == 'generator' ? 'magnetg' : id;
-cv.onpointermove = e => { const h = hit(e); if (h != HOV) { HOV = h; dirty = true; cv.style.cursor = h ? 'pointer' : ''; } }; cv.onpointerleave = () => { HOV = ''; dirty = true; };
-cv.onclick = e => { const h = hit(e); if (h) go(mech, link(h)); };
-const pl = () => $('play').textContent = run ? 'Ustavi' : 'Predvajaj'; $('play').onclick = () => { run = !run; pl(); }; pl();
-$('speed').oninput = e => { speed = +e.target.value; $('sv').textContent = speed.toFixed(1).replace('.', ',') + ' ×'; };
-$('step').oninput = e => { asm = false; KK = +e.target.value; stepUI(); dirty = true; };
-$('asm').onclick = () => { KK = 0; asm = true; };
-addEventListener('keydown', e => { if (/INPUT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return; const L = M[mech][3], i = L.indexOf(part); if (e.key == 'ArrowRight' && i < L.length - 1) go(mech, L[i + 1]); if (e.key == 'ArrowLeft' && part) go(mech, i ? L[i - 1] : ''); });
-addEventListener('hashchange', () => route()); addEventListener('popstate', () => route()); new ResizeObserver(() => dirty = true).observe(cv);
-route(true); document.fonts?.ready.then(() => dirty = true); requestAnimationFrame(frame);
-}
-</script></body></html>
+<header><h1>Deli ure v gibanju</h1><nav id="tabs" aria-label="Mehanizmi"></nav></header>
+<div id="app"><section id="stage" aria-label="3D pogled">
+<div id="view"><canvas id="cv" tabindex="0" role="img" aria-label="3D model ure"></canvas><canvas id="ov"></canvas>
+<div class="hud tl"><b id="cal"></b><span id="cd"></span></div><div class="hud bl"><span id="sbt"></span><i id="sb"></i></div><div id="tip" hidden></div><div id="dist" hidden></div><div id="msg" hidden>Sestavljam mehanizem …</div></div>
+<div class="bar"><div class="seg" id="state" role="group" aria-label="Stanje ure"><button data-s="zaprta">Zaprta</button><button data-s="odprta">Odprta</button><button data-s="mehanizem">Mehanizem</button><button data-s="razstavljeno">Razstavljeno</button></div>
+<div class="seg" id="vw" role="group" aria-label="Pogled"><button data-v="zadaj">Zadaj</button><button data-v="spredaj">Spredaj</button><button data-v="strani">Strani</button><button data-v="prosto">Poševno</button></div>
+<div class="seg" id="dim" role="group" aria-label="Način"><button data-f="0">3D</button><button data-f="1">Tloris</button></div>
+<div class="seg"><button id="sec" aria-pressed="false">Prerez</button><button id="mer" aria-pressed="false">Izmeri</button></div><label id="secl" class="w" hidden>Ravnina <input type="range" id="sy" step="0.1"><output id="so"></output></label></div>
+<div class="bar"><div class="seg"><button id="play">Ustavi</button></div><label>Hitrost <select id="speed"><option value="0.02">0,02 ×</option><option value="0.04">0,04 ×</option><option value="0.05">0,05 ×</option><option value="0.15">0,15 ×</option><option value="0.2">0,2 ×</option><option value="1" selected>1 ×</option><option value="20">20 ×</option><option value="60">60 ×</option><option value="300">300 ×</option><option value="900">900 ×</option><option value="1800">1800 ×</option><option value="7200">7200 ×</option></select></label>
+<div class="seg"><button class="hold" id="wind">Navij</button><button class="hold" id="setb">Nastavi čas</button></div><span id="en" class="k" style="margin:0!important"></span>
+<label class="w"><button id="asm" type="button" class="hold">Sestavi po vrsti</button><input type="range" id="step" min="1" step="1" aria-label="Korak sestavljanja"><output id="kv"></output></label></div>
+</section><aside id="info" aria-live="polite"></aside></div>
+<main><div class="gh"><div><h2 id="gt"></h2><p>Vrstni red sledi sestavljanju. Izberi del, da se v 3D pogledu osami, zažene in pokaže svojo nalogo.</p></div><input id="q" type="search" placeholder="Poišči del" aria-label="Poišči del"></div><ol id="grid"></ol></main>
+<footer><p>Zunanje mere, število rubinov in frekvence so iz objavljenih podatkov. Notranja razporeditev, moduli in večina števil zob so rekonstruirani tako, da se prestave izidejo in se deli ne zadevajo; to niso proizvajalčeve risbe. Pri sestavljanju upoštevaj servisna navodila svojega kalibra. Imena kalibrov so last njihovih proizvajalcev.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+<script src="shema/shema.js"></script><script src="3d/jedro.js"></script><script src="3d/gradniki.js"></script><script src="3d/kal-6497.js"></script><script src="3d/kal-2824.js"></script><script src="3d/kal-955.js"></script><script src="3d/kal-5m62.js"></script><script src="3d/kal-9r65.js"></script><script src="3d/kal-v157.js"></script><script src="3d/kal-6c12.js"></script><script src="3d/opisi.js"></script><script src="3d/pogled.js"></script><script src="3d/stran.js"></script>
+</body></html>
