@@ -61,7 +61,7 @@ const $ = (s, e = document) => e.querySelector(s), IGRA = {
     if (id === 'racunalnik') { UI.odpri('racunalnik'); return true; } if (id === 'paket') { UI.odpri('paket'); return true; } if (id === 'motor') { UI.obvesti('Put the empty case on the motor.'); return true; } if (id === 'napr') { this.D.napr = this.D.napr ? 0 : 1; ZV.zdrs(); this.naslov(); UI.obvesti(this.D.napr ? 'Finger cots on: no fingerprints.' : 'Finger cots off.'); this.shrani = 1; return true; } if (q.list) { ZV.udar(2400, .09, .16, 0, .6); q.obrni(); return true; }
     if (id === 'magnet' && z.m === q.gumb) { ZV.gumb(); this.mag = 1.2; for (const R of KOSI1(k => Math.hypot(k.x - 110, k.y - 172) < 24)) for (const k of drevo(R)) k.st.magnet = 0; return true; }
     if (id === 'mikrofon') { const l = ['DU', 'DD', 'CR', 'CU', 'CL', 'CD'], i = (l.indexOf(this.pol) + 1) % 6; this.pol = l[i]; ZV.gumb(); this.mer = null; return true; }
-    if (id === 'pralnik') { const g = z.m?.userData.gumb; if (g === undefined) return false; ZV.gumb(); this.pralnik(q, g); return true; }
+    if (id === 'pralnik') { const g = q.gumbi.findIndex(b => b === z.m || b.getWorldPosition(new V3()).distanceTo(z.p) < 6.5); if (g < 0) return false; ZV.gumb(); this.pralnik(q, g); return true; }
     if (id === 'tlak') { ZV.gumb(); const k = KOSI1(k => k.id === 'ohisje' && Math.hypot(k.x - 262, k.y - 190) < 12)[0]; this.tlak = { t: 0, k }; return true; } return false;
   },
   visinaPredmeta(q) { if (q.id === 'kosara') { if (Math.abs(q.x + 330) < 30 && Math.abs(q.y + 12) < 20) return H.p === q ? 74 : 8; if (Math.abs(q.x + 330) < 181 && Math.abs(q.y + 20) < 114) return 74; return H.p === q ? 16 : 0; } return 0; },

@@ -53,14 +53,16 @@ Odpri `index.html` v brskalniku z WebGL. Three.js in Clipper se naložita s cdn.
 - `3d/stran.js`: uporabniški vmesnik
 - `shema/shema.js`: 2D animacije načel delovanja in opisi delov
 
-## Igra Urarska delavnica (`igra/`)
+## Igra Urarska delavnica / Watchmaker's Workshop (`igra/`)
 
-Simulator urarske mize v brskalniku, prvi nivo: avtomatski mehanizem Kaliber 24A (izmišljeno ime, geometrija iz `3d/kal-2824.js`).
+Simulator urarske mize v brskalniku, prvi nivo: avtomatski mehanizem Calibre 24A (izmišljeno ime, geometrija iz `3d/kal-2824.js`). Besedilo igre je v angleščini.
 
+- **Vodena prva izdelava:** `igra/vodic.js` vodi korak za korakom: poda del, pove orodje, obroba pokaže mesto in del se zaskoči. Samo pri prvem naročilu; vodenje se da preskočiti.
+- **Vsa naslednja naročila so brez pomoči:** kosi se ne postavijo sami in nič ni označeno. Čep mora zadeti ležaj, vijak potrebuje rezilo prave širine in pravi navor. Na mizi ležijo načrti s številkami delov.
 - **Popravilo:** stranka prinese uro, ti jo pregledaš, zapišeš diagnozo, naročiš dele, razstaviš, opereš, sestaviš, namažeš, nastaviš in predaš.
 - **Izdelava:** stranka naroči novo uro, ti naročiš dele in jo sestaviš od prazne plošče.
 - **Poliranje:** ohišje brusiš in poliraš po stopnjah zrnatosti, luneto na zrcalni lesk, srednji del satenasto. Prevelik odvzem zaobli robove.
-- Kosi se ne postavijo sami in nič ni označeno. Čep mora zadeti ležaj, vijak potrebuje rezilo prave širine in pravi navor. Na mizi ležijo načrti s številkami delov.
+- **Kakovost slike:** Standard, High (privzeto) in Ultra v oknu Controls (F1). Stopnje so v `igra/kakovost.js`; če je izris prepočasen, igra sama zniža ločljivost.
 
 Zagon med razvojem: lokalni strežnik v korenu repozitorija in `igra/index.html`. Igra potrebuje WebGL 2, miško in tipkovnico.
 
@@ -71,6 +73,6 @@ npm install --no-save three@0.147.0 clipper-lib@6.4.2 terser @fontsource/jost @f
 node igra/zgradi.js
 ```
 
-Nastane `dist/urarska-delavnica.zip`. Graditelj se ustavi, če v kodi ostane ime tuje znamke.
+Nastane `dist/watchmakers-workshop.zip`. Graditelj se ustavi, če v kodi ostane ime tuje znamke.
 
-Poenostavitve: nemirka je z mostičkom en sklop, luneta in steklo se ne snameta, mostiček minutnega kolesja in datumska plošča manjkata, lega druge nožice številčnice je približna.
+Poenostavitve: utež rotorja in kroglični ležaj sta en sklop, ključasta vijaka ohišja (43) manjkata, lega druge nožice številčnice je približna.
