@@ -14,7 +14,7 @@ function razlicica(m, um, barva) {
 class Kos {
   constructor(id, st = {}) {
     this.id = id; this.d = KID[id]; this.karta = KART[id]; this.g = new THREE.Group(); this.g.matrixAutoUpdate = false; this.g.userData.kos = this; const o = this.karta.obseg; this.ob = o;
-    const p = this.d.vijak || (this.d.kolo && this.d.cepi ? { x: this.d.cepi[0][0], y: this.d.cepi[0][1] } : { x: o.tx, y: o.ty }); this.cx = p.x; this.cy = p.y; // os zasuka
+    const p = this.d.vijak || (this.d.vrti && { x: this.d.vrti[0], y: this.d.vrti[1] }) || (this.d.kolo && this.d.cepi ? { x: this.d.cepi[0][0], y: this.d.cepi[0][1] } : { x: o.tx, y: o.ty }); this.cx = p.x; this.cy = p.y; // os zasuka
     this.R = Math.max(this.karta.w, this.karta.h) * PX / 2;
     this.x = this.y = this.z = this.yaw = this.nx = this.ny = 0; this.stran = this.d.stran || 1; this.na = null; this.sedi = 0; this.dx = this.dy = this.fi = this.lift = 0; this.ver = 0;
     this.st = { umaz: 0, olje: {}, ...st }; if (this.d.vijak) { this.odvit = this.d.vijak.obrati; this.navor = 0; }
@@ -24,7 +24,7 @@ class Kos {
   mreze() {
     for (const m of this.ms) this.g.remove(m); this.ms = SRC[this.id].map(s => { const m = new THREE.Mesh(s.geometry, s.material); m.src = s; m.matrixAutoUpdate = false; m.matrix.copy(s.matrixWorld); m.castShadow = s.castShadow; m.receiveShadow = s.receiveShadow; m.frustumCulled = s.frustumCulled; m.userData.kos = this; this.g.add(m); return m; }); this.barve();
   }
-  barve() { const s = this.st; for (const m of this.ms) { if (!m.src) { m.material = razlicica(X.vzmet, s.umaz || 0); continue; } const q = m.src.userData.mat || m.src.material; m.material = q.transparent || q.map ? q : razlicica(q, s.umaz || 0, s.rja ? 'rja' : s.barva && q === X.stevC ? BARVE[s.barva][1] : null); } if (this.id === 'ohisje' && POL.mat) POL.obleci(this); }
+  barve() { const s = this.st; for (const m of this.ms) { if (!m.src) { m.material = razlicica(X.vzmet, s.umaz || 0); continue; } const q = m.src.userData.mat || m.src.material; m.material = q.transparent || q.map ? q : razlicica(q, s.umaz || 0, s.rja ? 'rja' : s.barva && q === X.stevC ? BARVE[s.barva][1] : null); } if (POL.mat && (this.id === 'ohisje' || this.id === 'luneta')) POL.obleci(this); }
   get koren() { let k = this; while (k.na) k = k.na; return k; }
   get zlow() { const o = this.zOb; return this.stran > 0 ? o[0] : -o[1]; }
   // višinski razpon kosa z vsem, kar je na njem
@@ -44,17 +44,22 @@ const pristej = k => { k.koren.ver++; }; // sestav se je spremenil
 
 // ----- kaj koga prekriva -----
 const KRIJE = {}; const krije = (q, k) => { const c = q.id + '>' + k.id; return KRIJE[c] ??= nad(k.karta, q.karta, k.d.stran || 1) > 25; };
+// nemirka visi pod svojim mostičkom: ko je ta na plošči, je med deli s hrbtne strani
+const stranK = q => q.id === 'nemirka' && q.na?.na ? 1 : q.d.stran || 1;
+const zapet = k => !!k.d.bajonet && Math.cos(3 * k.fi) > .5; // vzmet amortizerja je zasukana pod kljukice
+const zaprt = k => !!k && k.fi > -.2; // zapora drži nožico številčnice
+const zapore = R => ['zatikA', 'zatikB'].map(i => vSestavu(R, i)).filter(Boolean);
 // kosi, zaradi katerih kosa ni mogoče dvigniti s sestava
 function ovire(k) {
   const o = [], T = drevo(k.koren), L = new Set(drevo(k)), f = k.d.stran || 1; if (!k.na) return o;
-  if (k.d.vijak?.stalen) return [{ vrsta: 'stalen', k }];
+  if (k.d.stalen) return [{ vrsta: 'stalen', k }];
   if (k.d.vijak) { if (k.odvit < k.d.vijak.obrati - .06) o.push({ vrsta: 'navoj', k }); return o; }
   const vL = i => [...L].some(q => q.id === i);
   for (const q of T) {
-    if (q.d.vijak && !q.d.vijak.stalen && q.odvit < q.d.vijak.obrati - .06 && vL(q.d.vijak.drzi) !== vL(q.d.vijak.v)) { o.push({ vrsta: 'vijak', k: q }); continue; } if (L.has(q)) continue;
+    if (q.d.vijak && !q.d.stalen && q.odvit < q.d.vijak.obrati - .06 && vL(q.d.vijak.drzi) !== vL(q.d.vijak.v)) { o.push({ vrsta: 'vijak', k: q }); continue; } if (L.has(q)) continue;
     if (q.d.gred && q.sedi && (k.id === 'drsni' || k.id === 'navijalni' || (k.id === 'plosca' && k.na))) o.push({ vrsta: 'gred', k: q });
-    else if ((q.d.stran || 1) === f && !q.d.vijak && !q.d.gred && q.d.red > k.d.red && [...L].some(p => (p.d.stran || 1) === f && krije(q, p))) o.push({ vrsta: 'pokrit', k: q }); }
-  if (k.d.gred && k.sedi) o.push({ vrsta: 'zapah', k }); if (k.d.stisk && k.sedi) o.push({ vrsta: 'stisk', k }); if (k.id === 'stevilcnica' && k.sedi && ['zatikA', 'zatikB'].some(i => { const z = vSestavu(k.koren, i); return z && z.odvit < .12 })) o.push({ vrsta: 'zatik', k });
+    else if (stranK(q) === f && !q.d.vijak && !q.d.gred && q.d.red > k.d.red && [...L].some(p => stranK(p) === f && krije(q, p))) o.push({ vrsta: 'pokrit', k: q }); }
+  if (k.d.gred && k.sedi) o.push({ vrsta: 'zapah', k }); if (k.d.stisk && k.sedi) o.push({ vrsta: 'stisk', k }); if (zapet(k)) o.push({ vrsta: 'bajonet', k }); if (k.id === 'nemirka' && k.na.na) o.push({ vrsta: 'pokrit', k: k.na }); if (k.id === 'stevilcnica' && k.sedi && zapore(k.koren).some(zaprt)) o.push({ vrsta: 'zatik', k });
   if (k.id === 'stevilcnica') for (const h of ['kurni', 'kminutni', 'ksekundni']) { const q = vSestavu(k.koren, h); if (q && !L.has(q)) o.push({ vrsta: 'pokrit', k: q }); }
   return o;
 }
@@ -73,16 +78,17 @@ const kot = a => { a = (a + Math.PI) % TAU2; if (a < 0) a += TAU2; return a - Ma
 function sedez(k, R, p) {
   const d = k.d; if (!d.na || k.stran !== R.stran || (d.stran || 1) !== R.stran || k === R) return null; const na = vSestavu(R, d.na); if (!na || na.lift > .08) return null; if (vSestavu(R, k.id)) return null; const s = R.stran;
   if (d.gred) return null; let fi = kot(p.fi), narobe = 0; if (d.kolo || d.vijak) fi = 0; else if (d.kvadrat) { const q = TAU2 / d.kvadrat; fi = kot(fi + s * zasukMreze(k)); fi -= Math.round(fi / q) * q; } else if (d.obrat && Math.abs(fi) > Math.PI / 2) { fi = kot(fi - Math.PI); narobe = 1; }
-  if (k.id === 'vzmet' && k.st.oblika === 'prosta') return null; if (k.id === 'plosca' && vSestavu(k, 'gred')) return null;
+  if (k.id === 'vzmet' && k.st.oblika === 'prosta') return null; if (k.id === 'plosca' && zapore(k).some(q => !zaprt(q))) return null; // odprta zapora štrli čez rob in ne gre v ohišje
+  if (k.id === 'plosca' && vSestavu(k, 'gred')) return null; if (k.id === 'nemirka' && na.na) return null; if (k.id === 'steklo' && !vSestavu(R, 'tesnilos')) return null; if (na.id === 'luneta' && na.na) return null; // steklo vtisneš, ko luneta leži sama
   const c = Math.cos(d.kvadrat ? 0 : fi), sn = Math.sin(d.kvadrat ? 0 : fi), v = d.vijak; let mE = 0, L = 0, gx = 0, gy = 0, gr = 0; const cepi = v ? [[v.x, v.y, v.r || .1, v.obrati * v.korak + .25]] : d.cepi; if (!cepi) return null;
   for (const [x, y, r, h] of cepi) { const X = x - p.ox, Y = s * y - p.oy, ex = c * X - sn * Y + p.x - X, ey = sn * X + c * Y + p.y - Y, e = Math.hypot(ex, ey); mE = Math.max(mE, e); const l = h * omej((e - r) / .05); if (l > L) L = l; if (e > r * .6 && e < r + .05) { gx -= ex; gy -= ey; const rr = Math.hypot(X, Y); if (rr > .5 && !d.kolo) gr += (-Y * -ex + X * -ey) / rr / rr; } }
   if (d.kvadrat) { const e = Math.abs(fi) - .05; if (e > 0) L = Math.max(L, .25 * omej(e / .03)); if (mE > .3) return null; }
   if (mE > (v ? .45 : .8)) return null; if (v && L < 1e-6) L = 0;
   // kar je bilo vgrajeno pozneje in leži nad tem mestom, zapira pot
-  const f = d.stran || 1, L2 = drevo(k); for (const q of drevo(R)) if ((q.d.stran || 1) === f && !q.d.vijak && !q.d.gred && q.d.red > d.red && q !== na && L2.some(l => (l.d.stran || 1) === f && krije(q, l))) return null;
+  const f = d.stran || 1, L2 = drevo(k); for (const q of drevo(R)) if (stranK(q) === f && !q.d.vijak && !q.d.gred && q.d.red > d.red && q !== na && L2.some(l => stranK(l) === f && krije(q, l))) return null; if (k.id === 'stevilcnica' && zapore(R).some(zaprt)) L = Math.max(L, .28);
   if (v && !(v.v === 'plosca' && R.id === 'plosca') && !vSestavu(R, v.v)) return null; if ((k.id === 'drsni' || k.id === 'navijalni') && vSestavu(R, 'gred')) return null;
   // stoječa kolesa: mostiček obvisi na čepih, ki niso pod luknjo
-  let cak = []; if (d.most && L < .05) { for (const id of d.most) { const w = vSestavu(R, id); if (w && Math.hypot(...w.nagib) > .05) cak.push(w); } if (cak.length) L = Math.max(L, .2); } if (k.nih && Math.hypot(...k.nih) > .16 && L < .3) L = .3;
+  let cak = []; if (d.most && L < .05) { for (const id of d.most) { const w = vSestavu(R, id); if (w && Math.hypot(...w.nagib) > .05) cak.push(w); } if (cak.length) L = Math.max(L, .2); } { const n = k.id === 'kljun' && vSestavu(k, 'nemirka'); if (n && ((n.nih && Math.hypot(...n.nih) > .16) || !n.sedi) && L < .3) L = .3; } if (d.bajonet && Math.cos(3 * kot(p.fi)) > .5) L = Math.max(L, .07);
   const os = v ? v.obrati * v.korak : d.hs || 0; return { L: Math.max(L, os), os, gx, gy, gr, cak, na, narobe, prost: L < .02 };
 }
 // Čep, ki štrli skozi spodnji kos do mize, tega ob vstavitvi dvigne.
