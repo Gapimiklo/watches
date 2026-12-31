@@ -52,3 +52,25 @@ Odpri `index.html` v brskalniku z WebGL. Three.js in Clipper se naložita s cdn.
 - `3d/pogled.js`: svetloba, kamera, izbira, plasti, prerez, merjenje, sličice
 - `3d/stran.js`: uporabniški vmesnik
 - `shema/shema.js`: 2D animacije načel delovanja in opisi delov
+
+## Igra Urarska delavnica (`igra/`)
+
+Simulator urarske mize v brskalniku, prvi nivo: avtomatski mehanizem Kaliber 24A (izmišljeno ime, geometrija iz `3d/kal-2824.js`).
+
+- **Popravilo:** stranka prinese uro, ti jo pregledaš, zapišeš diagnozo, naročiš dele, razstaviš, opereš, sestaviš, namažeš, nastaviš in predaš.
+- **Izdelava:** stranka naroči novo uro, ti naročiš dele in jo sestaviš od prazne plošče.
+- **Poliranje:** ohišje brusiš in poliraš po stopnjah zrnatosti, luneto na zrcalni lesk, srednji del satenasto. Prevelik odvzem zaobli robove.
+- Kosi se ne postavijo sami in nič ni označeno. Čep mora zadeti ležaj, vijak potrebuje rezilo prave širine in pravi navor. Na mizi ležijo načrti s številkami delov.
+
+Zagon med razvojem: lokalni strežnik v korenu repozitorija in `igra/index.html`. Igra potrebuje WebGL 2, miško in tipkovnico.
+
+ZIP za itch.io (vse knjižnice in pisave so v njem, zunanjih povezav ni):
+
+```
+npm install --no-save three@0.147.0 clipper-lib@6.4.2 terser @fontsource/jost @fontsource/source-sans-3
+node igra/zgradi.js
+```
+
+Nastane `dist/urarska-delavnica.zip`. Graditelj se ustavi, če v kodi ostane ime tuje znamke.
+
+Poenostavitve: nemirka je z mostičkom en sklop, luneta in steklo se ne snameta, mostiček minutnega kolesja in datumska plošča manjkata, lega druge nožice številčnice je približna.

@@ -15,12 +15,12 @@ const privit = k => !!k && k.odvit <= .02 && k.navor > 18;
 
 function najdi(R) { const m = {}; for (const k of drevo(R)) m[k.id] = k; return m; }
 // kapljica olja na mestu (x, y) kosa k
-function namazi(k, x, y, stran, vrsta, kol) {
+function namazi(k, x, y, stran, vrsta, kol, poskus) {
   if (k.id === 'boben' && Math.hypot(x - 2.86, y - 5.71) > 4.2 && !otroci(k).some(q => q.id === 'vzmet')) { const o = k.st.olje.stena ||= { t: vrsta, kol: 0, a: [] }; o.t = o.t === vrsta ? vrsta : 'mesano'; o.a.push(Math.atan2(y - 5.71, x - 2.86)); o.kol = Math.min(3, o.kol + .45); return 'stena'; }
   let b = null, bd = 1e9; for (const t in TOCKE) { const [id, X, Y, s, r] = TOCKE[t]; if (id !== k.id || X === null || (s && s !== stran)) continue; const d = Math.hypot(x - X, y - Y); if (d < r && d < bd) { b = t; bd = d; } }
   if (b) { const o = k.st.olje[b] ||= { t: vrsta, kol: 0 }; if (o.t !== vrsta) o.t = 'mesano'; o.kol += kol; return b; }
   for (const [id, X, Y] of SUHO) if (id === k.id && Math.hypot(x - X, y - Y) < .45) { (k.st.olje.suho ||= { t: vrsta, kol: 0 }).kol += kol; return 'suho'; }
-  k.st.polito = (k.st.polito || 0) + kol; return null;
+  if (!poskus) k.st.polito = (k.st.polito || 0) + kol; return null;
 }
 const oljeOk = (k, t) => { const o = k?.st.olje[t]; return o && o.t === TOCKE[t][5] ? o.kol < .3 ? .5 : o.kol > 2.6 ? .6 : 1 : 0; };
 
