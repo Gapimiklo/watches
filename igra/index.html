@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urarska delavnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="slog.css">
+</head>
+<body>
+<canvas id="platno"></canvas>
+<div id="nalaga"><b>Urarska delavnica</b><i>Nalagam …</i></div>
+<div id="orodje">Roka</div>
+<button id="pom" aria-label="Krmiljenje">F1</button>
+<div id="obv" role="status"></div>
+<section id="pol" hidden><div id="platno2"></div><aside><h2>Poliranje</h2><div id="polo"></div><div class="gu"><button id="poltrak">Odstrani trak</button><button id="polobr">Obriši ohišje</button><button id="polkonec" class="gl">Končano</button></div></aside></section>
+<div id="zas" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+<script src="../3d/jedro.js"></script><script src="../3d/gradniki.js"></script><script src="../3d/mere-eta.js"></script><script src="../3d/kal-6497.js"></script><script src="../3d/kal-2824.js"></script><script src="../3d/izris.js"></script>
+<script src="fizika.js"></script><script src="deli.js"></script><script src="kosi.js"></script><script src="stanje.js"></script><script src="zvok.js"></script><script src="miza.js"></script><script src="orodja.js"></script><script src="poliranje.js"></script><script src="nacrti.js"></script><script src="narocila.js"></script><script src="igra.js"></script>
+<script>zazeni().catch(e => { console.error(e); const n = document.querySelector('#nalaga i'); if (n) n.textContent = e.message === 'WebGL2' ? 'Brskalnik ne podpira WebGL 2, ki ga igra potrebuje.' : 'Igre ni bilo mogoče zagnati: ' + e.message; });</script>
+</body>
+</html>

@@ -26,12 +26,14 @@ void main(){ float d0=texture2D(tD,u).x; if(d0>=1.){gl_FragColor=vec4(1.);return
     const KON = `vec3 enc(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(.41666))-.055,step(.0031308,c));} float gr(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 uniform sampler2D tM;uniform vec3 ac;uniform float mk; vec2 rob(vec2 c){ vec2 m=vec2(0.),a=vec2(0.); vec2 z=texture2D(tM,c).rg; for(int i=0;i<12;i++){ float t=float(i)*.5236; vec2 q=vec2(cos(t),sin(t)); m=max(m,texture2D(tM,c+q*px*2.2*dp).rg); a+=texture2D(tM,c+q*px*5.*dp).rg/12.; } return vec2(clamp(m.r-z.r,0.,1.)+z.r*.16,clamp(m.g-z.g,0.,1.)*.75+z.g*.08); }
 vec4 obr(vec4 c){ if(mk<.5)return c; vec2 e=rob(u); vec4 A=vec4(ac,1.); c=mix(c,A,clamp(e.g,0.,1.)); return mix(c,A,clamp(e.r,0.,1.)); }\n`, Q = { tM: U(this.M.texture), ac: U(new THREE.Color()), mk: U(0), dp: U(1) };
-    this.mF = mk(POS + 'uniform float dp;' + KON + `uniform sampler2D tA,tO;uniform float sil,foc,dof,K2; 
+    this.mF = mk(POS + 'uniform float dp;' + KON + `uniform sampler2D tA,tO;uniform float sil,foc,dof,K2,film; 
+// stisne le svetle tone, barve pusti
+vec3 ton(vec3 c){ float p=max(c.r,max(c.g,c.b)); if(p<.7)return c; float d=.3,n=1.-d*d/(p+d-.7); c*=n/p; float g=1.-1./(.12*(p-n)+1.); return mix(c,vec3(n),g); }
 float coc(vec2 c){ float z=-P(c).z; return clamp(abs(z-foc)*dof*K2/max(z,.001),0.,5.*dp); }
 void main(){ vec4 c=texture2D(tA,u); float a=texture2D(tO,u).x;
  if(dof>0.){ float bg=step(1.,texture2D(tD,u).x),r=mix(coc(u),3.*dp,bg); if(r>.7){ vec4 s=c; float w=1.,o=a; for(int i=1;i<22;i++){ float t=float(i)*2.39996+gr(gl_FragCoord.xy)*6.28,q=sqrt(float(i)/21.)*r; vec2 v=u+vec2(cos(t),sin(t))*q*px; float k=smoothstep(q-1.5*dp,q,mix(coc(v),3.*dp,step(1.,texture2D(tD,v).x)))+.02; s+=texture2D(tA,v)*k; o+=texture2D(tO,v).x*k; w+=k; } c=s/w; a=o/w; } }
  vec3 k=c.a>.001?c.rgb/c.a:vec3(0.); float ao=mix(1.,a,sil); vec3 al=clamp(k,0.,1.); vec3 mb=max(vec3(ao),((ao*(2.0404*al-.3324)+(-4.7951*al+.6417))*ao+(2.7552*al+.6903))*ao); k*=mix(vec3(ao*ao),mb,.35);
- k=enc(k)+(gr(gl_FragCoord.xy+7.)-.5)/200.; gl_FragColor=obr(vec4(k*c.a,c.a)); }`, { ...D, ...Q, tA: U(this.A.texture), tO: U(this.O[0].texture), sil: U(1), foc: U(90), dof: U(0), K2: U(1) });
+ if(film>0.)k=ton(k*film); k=enc(k)+(gr(gl_FragCoord.xy+7.)-.5)/200.; gl_FragColor=obr(vec4(k*c.a,c.a)); }`, { ...D, ...Q, tA: U(this.A.texture), tO: U(this.O[0].texture), sil: U(1), foc: U(90), dof: U(0), K2: U(1), film: U(0) });
     this.mX = mk('uniform vec2 px;uniform float dp;' + KON + `uniform sampler2D tR;uniform float k;
 float gost(vec2 c){ return 1.-exp(-max(texture2D(tR,c).r,0.)*k); }
 void main(){ vec4 s=texture2D(tR,u); float v=gost(u),b=0.,w=0.; for(int i=0;i<16;i++){ float t=float(i)*2.39996,q=sqrt((float(i)+.5)/16.); b+=gost(u+vec2(cos(t),sin(t))*q*9.*dp*px); w+=1.; } b/=w;
@@ -62,7 +64,7 @@ void main(){ vec2 h=px*.25; gl_FragColor=obr((rs(u+vec2(h.x,h.y))+rs(u-vec2(h.x,
     if (o.look === 'risba') { r.setRenderTarget(this.G); r.clear(); r.render(sc, cam); U(this.mL).ink.value.copy(o.ink); U(this.mL).pap.value.copy(o.pap); this.pass(this.mL, null); return; }
     r.setRenderTarget(this.A); r.clear(); r.render(sc, cam);
     const K = cam.projectionMatrix.elements[5] * this.h / 2; if (this.ao) { U(this.mO).K.value = K / 2; U(this.mO).Rm.value = o.Rm; U(this.mO).px.value.set(2 / this.w, 2 / this.h); this.pass(this.mO, this.O[0]); for (let i = 0; i < 2; i++) { U(this.mB).tO.value = this.O[i].texture; U(this.mB).dr.value.set(i ? 0 : 2 / this.w, i ? 2 / this.h : 0); this.pass(this.mB, this.O[1 - i]); } }
-    const f = U(this.mF); f.sil.value = this.ao ? 1 : 0; f.foc.value = o.foc; f.dof.value = o.dof || 0; f.K2.value = K; this.pass(this.mF, null);
+    const f = U(this.mF); f.sil.value = this.ao ? 1 : 0; f.foc.value = o.foc; f.dof.value = o.dof || 0; f.K2.value = K; f.film.value = o.film || 0; this.pass(this.mF, null);
   }
 }
 
