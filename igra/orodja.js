@@ -35,7 +35,7 @@ function vzemi(t) { if (H.k || H.p) return; if (H.o.g) odlozi(H.o); H.o = t; if 
 const zarek = () => { RAY.setFromCamera({ x: H.nx, y: H.ny }, PR().cam); return RAY.ray; };
 const presek = z => { const r = zarek(), t = (z - r.origin.z) / r.direction.z; return t > 0 && t < 4000 ? new V3().copy(r.origin).addScaledVector(r.direction, t) : null; };
 function zadetek() {
-  zarek(); const l = []; for (const k of VSI) if (!k.skrit && k !== H.k && !(H.k && k.na && k.koren === H.k)) l.push(k.g); for (const i in MIZA.predmeti) l.push(MIZA.predmeti[i].g); for (const i in TOOLS) { const t = TOOLS[i]; if (t.g && !t.vroki) l.push(t.g); }
+  zarek(); const l = []; for (const k of VSI) if (!k.skrit && k !== H.k && !(H.k && k.na && k.koren === H.k)) l.push(k.g); for (const i in MIZA.predmeti) if (MIZA.predmeti[i].g.visible) l.push(MIZA.predmeti[i].g); for (const i in TOOLS) { const t = TOOLS[i]; if (t.g && !t.vroki) l.push(t.g); }
   const h = RAY.intersectObjects(l, true).find(q => q.object.visible && !q.object.userData.duh && !(q.object.geometry.attributes.position.count === 4 && q.object.material.transparent)); const f = presek(0); if (!h) return f && Math.abs(f.x) < 450 ? { p: f } : null;
   let o = h.object; for (; o; o = o.parent) { const u = o.userData; if (u.kos) return { p: h.point, kos: u.kos, m: h.object }; if (u.predmet) return { p: h.point, predmet: u.predmet, m: h.object }; if (u.orodje) return { p: h.point, orodje: u.orodje }; } return { p: h.point };
 }
@@ -82,13 +82,13 @@ function nesi(dt) {
 function gredTik(k, dt) {
   for (const R of VSI) { if (R.na || R === k) continue; const pl = vSestavu(R, 'plosca'); if (!pl) continue; const inv = R.M(new M4()).invert(), m = k.M(new M4()), c = new V3(k.cx, 0, 1.46).applyMatrix4(m).applyMatrix4(inv), d = new V3(k.cx + 1, 0, 1.46).applyMatrix4(m).applyMatrix4(inv).sub(c), ex = c.x - k.cx, vhod = R.id === 'ohisje' ? 11.2 : 5.4; if (ex > vhod + 6 || ex < -1 || Math.abs(c.y) > 5 || Math.abs(c.z - 1.46) > 4) { k.vl = 0; continue; }
     const pr = presek(k.z + H.gz); if (!pr) return true; const W = new V3(pr.x + H.gx, pr.y + H.gy, k.z).applyMatrix4(inv), cilj = W.x - k.cx + (k.stran === R.stran ? 0 : 0), rav = Math.abs(Math.atan2(d.y, d.x)) < .14 && Math.abs(c.y) < .24 && Math.abs(c.z - 1.46) < .4;
-    if (!k.vl) { if (ex > vhod || !rav) { if (ex <= vhod + .05 && !rav && cilj < ex) { // konica se upre ob rob
-          const y = W.y; const q = new V3(k.cx + vhod + .05, Math.abs(y) < 4.9 ? y : c.y, 0).applyMatrix4(R.M()); k.x = q.x; k.y = q.y; visinaGredi(k, dt); return true; } return false; } k.vl = 1; ZV.udar(3000, .02, .12); }
+    if (!k.vl) { if (ex > vhod || !rav) { // pred luknjo gre gred prosto; če ni poravnana, se konica upre ob rob
+        const h = (T.has('Space') ? 8 : 45) * dt, x = ex + omej(cilj - ex, -h, h), y = c.y + omej(W.y - c.y, -h, h), meja = rav ? vhod - .01 : vhod + .05, q = new V3(Math.max(x, Math.min(ex, meja)) - ex, y - c.y, 0).transformDirection(R.M()).multiplyScalar(Math.hypot(Math.max(x, Math.min(ex, meja)) - ex, y - c.y)); k.x += q.x; k.y += q.y; if (x < vhod && !rav && !H.uprt) { H.uprt = 1; ZV.upor(); } if (x > vhod + .5) H.uprt = 0; visinaGredi(k, dt); return true; } k.vl = 1; ZV.udar(3000, .02, .12); }
     const n = Math.max(cilj, 0), nx = ex + omej(n - ex, -40 * dt, 40 * dt); const zas = !pl.gredProsta && vSestavu(R, 'vzvod'); const q = new V3(k.cx + nx, 0, R.stran > 0 ? 1.46 : 1.46).applyMatrix4(R.M()); k.x = q.x; k.y = q.y; k.yaw = R.stran === k.stran ? R.yaw : R.yaw; k.z = q.z - (new V3(k.cx, 0, 1.46).applyMatrix4(k.M()).z - k.z); if (nx > vhod + .1) k.vl = 0;
     if (nx < .03 && cilj < -.15) { k.na = pl; k.dx = k.dy = k.fi = k.lift = 0; k.sedi = 1; k.vl = 0; pl.gredProsta = 0; pristej(k); H.k = null; IGRA.posajen(k, {}); zas ? ZV.vtis() : ZV.odlozi(.4); IGRA.shrani = 1; } return true; }
   return false;
 }
-function visinaGredi(k, dt) { if (T.has('KeyW')) k.z += dt * 2; if (T.has('KeyS')) k.z -= dt * 2; }
+function visinaGredi(k, dt) { const v = dt * (T.has('ShiftLeft') || T.has('ShiftRight') ? .7 : 4), s = (T.has('KeyA') ? 1 : 0) - (T.has('KeyD') ? 1 : 0); if (T.has('KeyW')) k.z += v; if (T.has('KeyS')) k.z -= v; k.yaw += s * v * .35; }
 
 // ----- vijačenje -----
 const zareza = k => { const m = k.ms[0], e = LOK.multiplyMatrices(k.g.matrix, m.matrix).elements; return Math.atan2(e[1], e[0]); };
@@ -129,7 +129,7 @@ function dol(z) {
   if (id === 'vzvoda') { if (k.d.stisk === 'kazalec' && k.sedi) H.pritisk = { k: ['ksekundni', 'kminutni', 'kurni'].map(i => vSestavu(R, i)).find(Boolean), sne: 1 }; return; }
   if (id === 'snemalec') { if (k.id === 'cev' && k.sedi && !ovire(k).some(o => o.vrsta !== 'stisk')) H.pritisk = { k, sne: 1 }; return; }
   if (id === 'pihalnik') { pihni(p); return; } if (id === 'rodico') { masa(k, c, R); return; }
-  if (id.startsWith('olj')) { const t = H.o; if (!t.kaplja.visible) return; const s = R.stran, w = namazi(k, c.x, c.y, s, t.maz, t.kap * .9); (k.st.kaplje ||= []).push([+c.x.toFixed(3), +c.y.toFixed(3), +c.z.toFixed(3), s, .1 + .09 * t.kap, OLJA[t.maz]?.c || '#6b5a3a', w]); IGRA.kapljice(k); t.kaplja.scale.multiplyScalar(.72); if (t.kaplja.scale.x < .35) { t.kaplja.visible = false; t.maz = null; t.kaplja.scale.setScalar(1); } ZV.kane(); IGRA.shrani = 1; return; }
+  if (id.startsWith('olj')) { const t = H.o; if (!t.kaplja.visible) return; const s = R.stran; let w = namazi(k, c.x, c.y, s, t.maz, t.kap * .9); if (!w && k.na && ['minutno', 'tretje', 'sekundno', 'sidrnokolo', 'sidro', 'nemirka', 'osbobna', 'boben', 'menjA', 'menjB', 'reduk', 'pogon'].includes(k.id)) for (const q in TOCKE) { const T = TOCKE[q], m = T[0] !== k.id && Math.hypot(T[1] - c.x, T[2] - c.y) < .5 && vSestavu(R, T[0]); if (m && !w) w = namazi(m, c.x, c.y, s, t.maz, t.kap * .9); } (k.st.kaplje ||= []).push([+c.x.toFixed(3), +c.y.toFixed(3), +c.z.toFixed(3), s, .1 + .09 * t.kap, OLJA[t.maz]?.c || '#6b5a3a', w]); IGRA.kapljice(k); t.kaplja.scale.multiplyScalar(.72); if (t.kaplja.scale.x < .35) { t.kaplja.visible = false; t.maz = null; t.kaplja.scale.setScalar(1); } ZV.kane(); IGRA.shrani = 1; return; }
   if (id === 'palcka') {
     if (Math.hypot(c.x - GUMB[0], c.y - GUMB[1]) < .75 && R.stran > 0 && vSestavu(R, 'plosca') && ['most1', 'plosca', 'vzvod'].includes(k.id)) { const pl = vSestavu(R, 'plosca'), g = vSestavu(R, 'gred'); if (g && g.sedi) { if (IGRA.S.pull > .9 && Math.random() < .5) { IGRA.dogodek('vzvod izpadel', g); } pl.gredProsta = 1; pl.gredT = H.cas; ZV.udar(2300, .03, .3); } return; }
     if (k.id === 'zaskocka' && trda(k)) { H.zask = { k }; return; } H.rin = { k, p: p.clone(), del: z.m?.src?.userData.part?.id };
